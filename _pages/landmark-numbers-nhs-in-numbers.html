@@ -100,6 +100,42 @@ permalink: /landmark-numbers/nhs-in-numbers/
   </section>
 </div>
 
+<h2 id="capacity">Capacity</h2>
+<p class="uk-lead">England's NHS has {% include thousands.html n=bo.available.total %} beds open overnight on an average day: roughly 1 for every {{ people_per_bed }} people.</p>
+<div class="nhs-grid">
+  <section class="card nhs-stat">
+    <p class="card__meta">{{ beds.period }} average</p>
+    <p class="nhs-stat__figure">{% include thousands.html n=bo.available.total %}</p>
+    <h3 class="nhs-stat__label">Hospital beds open overnight</h3>
+    <p class="nhs-stat__so">{% include thousands.html n=bo.available.general_acute %} general and acute,
+      {% include thousands.html n=bo.available.mental_illness %} mental health, {% include thousands.html n=bo.available.maternity %} maternity
+      and {% include thousands.html n=bo.available.learning_disabilities %} learning disability beds. That's about
+      <strong>{{ beds_per_1000 }} beds per 1,000 people</strong>. Another {% include thousands.html n=beds.day_only.available.total %}
+      beds are open for day cases only.</p>
+    <p class="nhs-stat__source"><a href="{{ beds.source_page }}">{{ beds.source }}, {{ beds.quarter }}</a></p>
+  </section>
+  <section class="card nhs-stat">
+    <p class="card__meta">{{ beds.period }} average</p>
+    <p class="nhs-stat__figure">{{ bo.occupancy_pct.general_acute }}%</p>
+    <h3 class="nhs-stat__label">General and acute beds occupied</h3>
+    <p class="nhs-stat__so">On an average day {% include thousands.html n=bo.occupied.general_acute %} of these beds had a patient in them,
+      leaving about <strong>{% include thousands.html n=ga_free %} free across England</strong>. 85% is often cited as the level
+      above which hospitals struggle to find a bed when one is needed.</p>
+    <p class="nhs-stat__source"><a href="{{ beds.source_page }}">{{ beds.source }}, {{ beds.quarter }}</a></p>
+  </section>
+  <section class="card nhs-stat">
+    <p class="card__meta">{{ beds.history.year }} to {{ beds.quarter }}</p>
+    <p class="nhs-stat__figure">{{ beds_since_1987_pct }}%</p>
+    <h3 class="nhs-stat__label">Overnight beds now, compared with {{ beds.history.year }}</h3>
+    <p class="nhs-stat__so">There were {% include thousands.html n=beds.history.overnight_total %} in {{ beds.history.year }} and
+      {% include thousands.html n=beds.first.overnight_total %} in {{ beds.first.quarter }}. Care has moved out of long hospital stays,
+      especially in mental health and learning disability.{% if beds.year_earlier %} Compared with the same quarter a year earlier
+      ({{ beds.year_earlier.period }}) there are {% include thousands.html n=beds_year_change_abs %}
+      {% if beds_year_change < 0 %}fewer{% else %}more{% endif %}.{% endif %}</p>
+    <p class="nhs-stat__source"><a href="{{ beds.source_page }}">{{ beds.history.source }}; {{ beds.source }}</a></p>
+  </section>
+</div>
+
 <h2 id="pressure">Pressure</h2>
 <p class="uk-lead">About 1 in {{ wl_one_in }} people in England is waiting for planned hospital treatment.</p>
 <div class="nhs-grid">
@@ -125,6 +161,9 @@ permalink: /landmark-numbers/nhs-in-numbers/
     midwives, "10,000 extra nurses" is about {{ nurse_pct }}% more.</li>
   <li><strong>Count pathways or people?</strong> The waiting list counts treatments, not patients. Check which one a
     headline uses before comparing it with anything else.</li>
+  <li><strong>Divide by the beds.</strong> With about {% include thousands.html n=bo.available.general_acute %} general and acute
+    beds, "1,000 more beds" is about {{ 100000.0 | divided_by: bo.available.general_acute | round: 1 }}% more. Bed numbers vary with
+    the seasons, so compare a quarter with the same quarter a year earlier.</li>
   <li><strong>Check the period.</strong> A monthly figure, a yearly figure and a financial-year figure can't be
     compared directly, and months vary with the seasons.</li>
 </ul>
@@ -133,7 +172,9 @@ permalink: /landmark-numbers/nhs-in-numbers/
   <summary>Where these figures come from</summary>
   <p>
     Each card links to its source. Activity and cost figures come from NHS England's National Cost Collection
-    and update automatically when a new edition is published. The budget, population, workforce, GP appointment
+    and update automatically when a new edition is published. Bed figures come from NHS England's quarterly
+    Bed Availability and Occupancy (KH03) statistics: the average number of beds open, and occupied, each day of the quarter.
+    They update automatically when a new quarter is published. The budget, population, workforce, GP appointment
     and waiting list figures are updated after a quarterly check for newer releases. The per-day, per-person and
     "1 in" figures are worked out from the figures shown, so they change with them.
   </p>
