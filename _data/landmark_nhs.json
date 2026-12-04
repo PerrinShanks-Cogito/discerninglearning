@@ -38,6 +38,14 @@
     "source": "NHS England, Appointments in General Practice, September 2026 (published 29 October 2026)",
     "url": "https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/september-2026"
   },
+  "oecd_beds": {
+    "label": "Hospital beds per 1,000 people, OECD comparison",
+    "oecd_average": 4.2,
+    "uk": 2.4,
+    "period": "2023",
+    "source": "OECD, Health at a Glance 2025",
+    "url": "https://www.oecd.org/en/publications/health-at-a-glance-2025_15a55280-en/united-kingdom_82034050-en.html"
+  },
   "workforce": {
     "label": "NHS workforce",
     "headcount": 1800000,
