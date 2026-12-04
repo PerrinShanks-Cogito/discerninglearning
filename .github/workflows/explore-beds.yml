@@ -1,0 +1,31 @@
+name: Explore KH03 beds (temporary)
+on:
+  push:
+    branches: ["claude/jolly-lovelace-5ujqj7"]
+    paths: [".github/workflows/explore-beds.yml"]
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas openpyxl requests
+      - shell: python
+        run: |
+          import re, io, requests, pandas as pd
+          S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0"
+          for page in ["https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/bed-availability-and-occupancy-kh03/",
+                       "https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/bed-data-overnight/"]:
+              t = S.get(page, timeout=60); print("PAGE", page, t.status_code)
+              for m in re.finditer(r'<a[^>]+href="([^"]+\.(?:xlsx|xls|csv))"[^>]*>(.*?)</a>', t.text, re.S):
+                  print("LINK", m.group(1), "|", re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip())
+          t = S.get("https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/bed-data-overnight/", timeout=60).text
+          ts = [u for u in re.findall(r'href="([^"]+\.xlsx)"', t) if "imeseries" in u or "Timeseries" in u]
+          print("TIMESERIES", ts)
+          if ts:
+              x = pd.ExcelFile(io.BytesIO(S.get(ts[0], timeout=120).content))
+              print("SHEETS", x.sheet_names)
+              for sh in x.sheet_names:
+                  df = x.parse(sh, header=None)
+                  pd.set_option("display.width", 400); pd.set_option("display.max_columns", 40)
+                  print("=== SHEET", sh, df.shape); print(df.head(25).to_string()); print("..."); print(df.tail(6).to_string())
