@@ -124,8 +124,11 @@ Shelford Group teaching hospitals. The NHS in numbers page,
 `/landmark-numbers/nhs-in-numbers/` (`_pages/landmark-numbers-nhs-in-numbers.html`),
 combines the cost collection figures with curated figures in
 `_data/landmark_nhs.json` (budget, population, workforce, GP appointments and the
-waiting list), each with its period and source. Its per-day, per-person and
-"1 in" figures are calculated on the page. `_includes/thousands.html` formats
+waiting list), each with its period and source. Its Capacity section reads
+`_data/landmark_beds.json`, which `scripts/landmark_numbers/update_beds.py` builds
+from NHS England's quarterly bed statistics (KH03): beds open overnight by type,
+how full they are, day-only beds, the same quarter a year earlier and the long-run
+fall since 1987/88. Its per-day, per-person and "1 in" figures are calculated on the page. `_includes/thousands.html` formats
 numbers with commas. The UK and its nations section is an overview page,
 `/landmark-numbers/uk-and-nations/` (`_pages/landmark-numbers-uk-and-nations.html`), with six topic pages
 under it (`_pages/landmark-numbers-uk-*.html`): people, economy, defence, energy, food, and law and order.
@@ -144,7 +147,7 @@ Sources are numbered with `uk-src.html` and listed at the end of each section by
 
 To refresh the figures, go to **Actions → Refresh landmark numbers → Run
 workflow**, or change `_data/landmark_refresh.txt`. The Action fetches the
-latest figures, commits the JSON files to main (it always updates the "last checked"
+latest costs, waiting times and bed figures, commits the JSON files to main (it always updates the "last checked"
 date) and the site redeploys. A quarterly Claude scheduled task starts it by
 pushing a change to that file on a `claude/landmark-refresh...` branch, then
 checks the result and reports what changed. Those branches can be deleted.

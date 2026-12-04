@@ -1,0 +1,90 @@
+{
+  "quarter": "Q2 2026/27",
+  "period": "July to September 2026",
+  "overnight": {
+    "available": {
+      "total": 125602,
+      "general_acute": 99876,
+      "learning_disabilities": 674,
+      "maternity": 7117,
+      "mental_illness": 17935
+    },
+    "occupied": {
+      "total": 111507,
+      "general_acute": 90508,
+      "learning_disabilities": 439,
+      "maternity": 4483,
+      "mental_illness": 16078
+    },
+    "occupancy_pct": {
+      "total": 88.8,
+      "general_acute": 90.6,
+      "learning_disabilities": 65.1,
+      "maternity": 63.0,
+      "mental_illness": 89.6
+    }
+  },
+  "day_only": {
+    "available": {
+      "total": 12634,
+      "general_acute": 12546,
+      "learning_disabilities": 0,
+      "maternity": 83,
+      "mental_illness": 5
+    },
+    "occupied": {
+      "total": 10533,
+      "general_acute": 10469,
+      "learning_disabilities": 0,
+      "maternity": 63,
+      "mental_illness": 1
+    },
+    "occupancy_pct": {
+      "total": 83.4,
+      "general_acute": 83.4,
+      "learning_disabilities": null,
+      "maternity": 75.9,
+      "mental_illness": 20.6
+    }
+  },
+  "year_earlier": {
+    "quarter": "Q2 2025/26",
+    "period": "July to September 2025",
+    "available": {
+      "total": 129378,
+      "general_acute": 103120,
+      "learning_disabilities": 735,
+      "maternity": 7336,
+      "mental_illness": 18187
+    },
+    "occupied": {
+      "total": 114956,
+      "general_acute": 93756,
+      "learning_disabilities": 433,
+      "maternity": 4564,
+      "mental_illness": 16203
+    },
+    "occupancy_pct": {
+      "total": 88.9,
+      "general_acute": 90.9,
+      "learning_disabilities": 58.9,
+      "maternity": 62.2,
+      "mental_illness": 89.1
+    }
+  },
+  "first": {
+    "quarter": "Q1 2010/11",
+    "overnight_total": 144455
+  },
+  "history": {
+    "year": "1987/88",
+    "overnight_total": 297364,
+    "source": "Department of Health, KH03 beds time series 1987-88 to 2009-10"
+  },
+  "source": "NHS England, Bed Availability and Occupancy (KH03)",
+  "source_page": "https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/bed-availability-and-occupancy-kh03/",
+  "file_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Beds-Timeseries-2010-11-onwards-Q2-2026-27.xlsx",
+  "page_updated": "2026-11-19",
+  "last_updated": "2026-12-04",
+  "last_checked": "2026-12-04"
+}

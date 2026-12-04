@@ -1,6 +1,7 @@
 {%- comment -%} Figures shared by the NHS pages under Landmark Numbers. {%- endcomment -%}
 {%- assign nhs = site.data.landmark_nhs -%}
 {%- assign ncc = site.data.landmark_ncc -%}
+{%- assign beds = site.data.landmark_beds -%}
 {%- assign b = nhs.budget -%}
 {%- assign pop = nhs.population.value | times: 1.0 -%}
 {%- assign wl = nhs.waiting_list -%}
@@ -23,4 +24,11 @@
 {%- assign wl_one_in = 1 | divided_by: wl_ratio | round -%}
 {%- assign nurse_pct = 10000.0 | divided_by: wf.nurses_midwives | times: 100 | round: 1 -%}
 {%- assign announce_hours = 50.0 | divided_by: per_hour_m | round: 1 -%}
+{%- assign bo = beds.overnight -%}
+{%- assign beds_per_1000 = bo.available.total | times: 1000.0 | divided_by: pop | round: 1 -%}
+{%- assign people_per_bed = pop | divided_by: bo.available.total | divided_by: 10 | round | times: 10 -%}
+{%- assign ga_free = bo.available.general_acute | minus: bo.occupied.general_acute -%}
+{%- assign beds_since_1987_pct = bo.available.total | times: 100.0 | divided_by: beds.history.overnight_total | round -%}
+{%- assign beds_year_change = bo.available.total | minus: beds.year_earlier.available.total -%}
+{%- assign beds_year_change_abs = beds_year_change | abs -%}
 {%- assign perf = site.data.landmark_performance -%}
