@@ -112,7 +112,10 @@ permalink: /landmark-numbers/nhs-in-numbers/
       and {% include thousands.html n=bo.available.learning_disabilities %} learning disability beds. That's about
       <strong>{{ beds_per_1000 }} beds per 1,000 people</strong>. Another {% include thousands.html n=beds.day_only.available.total %}
       beds are open for day cases only.</p>
-    <p class="nhs-stat__source"><a href="{{ beds.source_page }}">{{ beds.source }}, {{ beds.quarter }}</a></p>
+    <p class="nhs-stat__so">Counting all hospital beds the same way for every country, the UK has {{ oecd.uk }} per 1,000 people,
+      against an <strong>OECD average of {{ oecd.oecd_average }}</strong> ({{ oecd.period }}): about {{ oecd_beds_ratio }}% of the average.</p>
+    <p class="nhs-stat__source"><a href="{{ beds.source_page }}">{{ beds.source }}, {{ beds.quarter }}</a>;
+      <a href="{{ oecd.url }}">{{ oecd.source }}</a></p>
   </section>
   <section class="card nhs-stat">
     <p class="card__meta">{{ beds.period }} average</p>

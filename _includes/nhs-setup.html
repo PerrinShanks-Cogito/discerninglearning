@@ -25,6 +25,8 @@
 {%- assign nurse_pct = 10000.0 | divided_by: wf.nurses_midwives | times: 100 | round: 1 -%}
 {%- assign announce_hours = 50.0 | divided_by: per_hour_m | round: 1 -%}
 {%- assign bo = beds.overnight -%}
+{%- assign oecd = nhs.oecd_beds -%}
+{%- assign oecd_beds_ratio = oecd.uk | times: 100.0 | divided_by: oecd.oecd_average | round -%}
 {%- assign beds_per_1000 = bo.available.total | times: 1000.0 | divided_by: pop | round: 1 -%}
 {%- assign people_per_bed = pop | divided_by: bo.available.total | divided_by: 10 | round | times: 10 -%}
 {%- assign ga_free = bo.available.general_acute | minus: bo.occupied.general_acute -%}

@@ -128,7 +128,8 @@ waiting list), each with its period and source. Its Capacity section reads
 `_data/landmark_beds.json`, which `scripts/landmark_numbers/update_beds.py` builds
 from NHS England's quarterly bed statistics (KH03): beds open overnight by type,
 how full they are, day-only beds, the same quarter a year earlier and the long-run
-fall since 1987/88. Its per-day, per-person and "1 in" figures are calculated on the page. `_includes/thousands.html` formats
+fall since 1987/88. The OECD comparison of beds per 1,000 people is a curated
+figure in `landmark_nhs.json` (`oecd_beds`). Its per-day, per-person and "1 in" figures are calculated on the page. `_includes/thousands.html` formats
 numbers with commas. The UK and its nations section is an overview page,
 `/landmark-numbers/uk-and-nations/` (`_pages/landmark-numbers-uk-and-nations.html`), with six topic pages
 under it (`_pages/landmark-numbers-uk-*.html`): people, economy, defence, energy, food, and law and order.
